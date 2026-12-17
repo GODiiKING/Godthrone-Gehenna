@@ -1,0 +1,11 @@
+import { launch, sleep, clickText } from './lib.mjs';
+import { SEQUENCE } from '../src/data/story/sequence.js';
+const { browser, page, errors } = await launch(1280, 720);
+await page.goto('http://localhost:4173/?e2e', { waitUntil: 'networkidle0' }); await sleep(800);
+await clickText(page, 'START GAME'); await sleep(500);
+const i = SEQUENCE.findIndex((b) => b.line === 'L33'); await page.evaluate((i) => window.__game.actions.debugGoto(i, {}), i); await sleep(1500);
+const a = await page.evaluate(() => window.__game.audio.voice?.url);
+await clickText(page, 'REWIND'); await sleep(350);
+const b = await page.evaluate(() => { const v = window.__game.audio.voice; return v ? { url: v.url, paused: v.el.paused, ct: +v.el.currentTime.toFixed(2) } : null; });
+console.log('before rewind:', a, '| after rewind (350ms):', JSON.stringify(b), '| errors:', errors.length ? errors : 'none');
+await browser.close();

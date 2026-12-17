@@ -1,0 +1,11 @@
+import { launch, sleep, clickText, textbox } from './lib.mjs';
+const { browser, page, errors } = await launch();
+await page.goto('http://localhost:4173', { waitUntil: 'networkidle0' });
+await sleep(1800);
+await page.screenshot({ path: './out/e2e_title.png' });
+console.log('canvas present:', await page.evaluate(() => !!document.querySelector('canvas')), ' buttons:', await page.evaluate(() => [...document.querySelectorAll('button')].map((b) => b.textContent)));
+await clickText(page, 'START GAME'); await sleep(1500);
+await page.screenshot({ path: './out/e2e_line1.png' });
+console.log('first line:', await textbox(page));
+console.log('ERRORS:', errors.length ? errors : 'none');
+await browser.close();
